@@ -1,0 +1,159 @@
+@if (data; as d) {
+  <div class="min-h-screen bg-gradient-to-b from-[#f5faf1] to-[#eef6ea] font-sans text-ink px-4 py-8 sm:px-8">
+    <div class="max-w-md mx-auto sm:max-w-lg">
+
+      <!-- Header / logo -->
+      <div class="flex items-center justify-between mb-8">
+        <div class="flex items-center gap-3">
+          <div class="relative w-11 h-11 flex items-center justify-center">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <path d="M20 34C20 34 8 28 8 16C8 8 14 4 22 4C22 4 26 12 22 20C19 26 20 34 20 34Z" fill="#65a223"/>
+              <circle cx="24" cy="10" r="3" fill="#a352e5"/>
+            </svg>
+            <span class="absolute top-[6px] right-[3px] w-1.5 h-1.5 rounded-full bg-eden-purple animate-ping"></span>
+          </div>
+          <div>
+            <h2 class="font-display font-semibold text-lg leading-none tracking-tight">EdenBox</h2>
+            <p class="text-[11px] text-ink/40 mt-1">Chambre de culture connectée</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 text-[11px] text-ink/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-eden-green animate-pulse"></span>
+          En direct
+        </div>
+      </div>
+
+      <!-- Metrics -->
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-4">
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-[0_2px_20px_-6px_rgba(16,25,24,0.08)] border border-ink/[0.04]">
+          <div class="w-9 h-9 rounded-full bg-eden-green/10 flex items-center justify-center mb-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#65a223" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 14.76V4a2 2 0 0 0-4 0v10.76a4 4 0 1 0 4 0Z"/>
+            </svg>
+          </div>
+          <p class="font-display text-2xl font-semibold">{{ d.temperature }}<span class="text-sm text-ink/40 font-sans font-normal ml-0.5">°C</span></p>
+          <p class="text-[11px] uppercase tracking-wide text-ink/40 mt-0.5">Température</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-[0_2px_20px_-6px_rgba(16,25,24,0.08)] border border-ink/[0.04]">
+          <div class="w-9 h-9 rounded-full bg-eden-green/10 flex items-center justify-center mb-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#65a223" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.5s6.5 7.2 6.5 11.7a6.5 6.5 0 1 1-13 0C5.5 9.7 12 2.5 12 2.5Z"/>
+            </svg>
+          </div>
+          <p class="font-display text-2xl font-semibold">{{ d.humidity }}<span class="text-sm text-ink/40 font-sans font-normal ml-0.5">%</span></p>
+          <p class="text-[11px] uppercase tracking-wide text-ink/40 mt-0.5">Humidité air</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-[0_2px_20px_-6px_rgba(16,25,24,0.08)] border border-ink/[0.04]">
+          <div class="w-9 h-9 rounded-full bg-eden-green/10 flex items-center justify-center mb-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#65a223" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21c-4-1-6-4-6-8 3 0 5 1 6 3 1-2 3-3 6-3 0 4-2 7-6 8Z"/>
+              <path d="M12 13V8"/>
+              <path d="M12 8c0-2.5-1.5-4-4-4 0 2.2 1.3 3.6 4 4Z"/>
+            </svg>
+          </div>
+          <p class="font-display text-2xl font-semibold">{{ d.soilMoisture }}<span class="text-sm text-ink/40 font-sans font-normal ml-0.5">%</span></p>
+          <p class="text-[11px] uppercase tracking-wide text-ink/40 mt-0.5">Humidité sol</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-[0_2px_20px_-6px_rgba(16,25,24,0.08)] border border-ink/[0.04]">
+          <div class="w-9 h-9 rounded-full bg-eden-green/10 flex items-center justify-center mb-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#65a223" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>
+            </svg>
+          </div>
+          <p class="font-display text-2xl font-semibold">{{ d.light }}<span class="text-sm text-ink/40 font-sans font-normal ml-0.5">lx</span></p>
+          <p class="text-[11px] uppercase tracking-wide text-ink/40 mt-0.5">Luminosité</p>
+        </div>
+
+      </div>
+
+      <!-- Fan control -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-[0_2px_20px_-6px_rgba(16,25,24,0.08)] border border-ink/[0.04]">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div
+              class="relative w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-300"
+              [class.bg-eden-green/10]="d.fan"
+            [class.bg-ink/5]="!d.fan"
+            >
+            <svg
+              width="17" height="17" viewBox="0 0 24 24" fill="none"
+              [attr.stroke]="d.fan ? '#65a223' : '#101918'"
+              [style.opacity]="d.fan ? 1 : 0.35"
+              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+              [class.animate-spin]="d.fan"
+              style="animation-duration: 2.5s;"
+            >
+              <path d="M12 12c0-3 2-5 4.5-5S21 9 21 11.5 19 15 17 15 12 14 12 12Z"/>
+              <path d="M12 12c-3 0-5 2-5 4.5S9 21 11.5 21 15 19 15 17 14 12 12 12Z"/>
+              <path d="M12 12c3 0 5-2 5-4.5S15 3 12.5 3 9 5 9 7s2 5 3 5Z"/>
+              <circle cx="12" cy="12" r="1.4" fill="#101918" stroke="none"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-semibold text-sm">Ventilateur</h3>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+            <span
+              class="text-[11px] font-medium px-2.5 py-1 rounded-full"
+              [class.bg-eden-green/10]="d.fan"
+          [class.text-eden-green]="d.fan"
+          [class.bg-ink/5]="!d.fan"
+          [class.text-ink/40]="!d.fan"
+          >
+          {{ d.fan ? 'ON' : 'OFF' }}
+          </span>
+          <span
+            class="text-[11px] font-medium px-2.5 py-1 rounded-full"
+            [class.bg-eden-purple/10]="d.fanAutoMode"
+          [class.text-eden-purple]="d.fanAutoMode"
+          [class.bg-ink/5]="!d.fanAutoMode"
+          [class.text-ink/40]="!d.fanAutoMode"
+          >
+          {{ d.fanAutoMode ? 'Auto' : 'Manuel' }}
+          </span>
+        </div>
+      </div>
+
+      <label class="flex items-center justify-between py-2 cursor-pointer">
+        <span class="text-sm text-ink/70">Mode automatique</span>
+        <span class="relative inline-flex items-center">
+            <input
+              type="checkbox"
+              class="peer sr-only"
+              [checked]="d.fanAutoMode"
+              (change)="toggleAutoMode(!d.fanAutoMode)"
+            />
+            <span class="w-10 h-6 bg-ink/10 rounded-full peer-checked:bg-eden-purple transition-colors duration-200"></span>
+            <span class="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-transform duration-200 peer-checked:translate-x-4"></span>
+          </span>
+      </label>
+
+      @if (!d.fanAutoMode) {
+        <button
+          (click)="toggleFan(!d.fan)"
+          class="mt-3 w-full py-2.5 br-1 rounded-xl text-sm font-medium text-white bg-eden-green hover:bg-eden-green/90 active:scale-[0.98] transition-all duration-150"
+        >
+          {{ d.fan ? 'Éteindre' : 'Allumer' }} le ventilateur
+        </button>
+      }
+    </div>
+
+  </div>
+
+  </div>
+}
+@else {
+  <div class="min-h-screen flex items-center justify-center bg-gradient-to-b from-[#f5faf1] to-[#eef6ea] font-sans">
+    <div class="text-center">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" class="mx-auto mb-3 opacity-30">
+        <path d="M20 34C20 34 8 28 8 16C8 8 14 4 22 4C22 4 26 12 22 20C19 26 20 34 20 34Z" fill="#101918"/>
+      </svg>
+      <p class="text-sm text-ink/40">En attente des données du capteur…</p>
+    </div>
+  </div>
+}
